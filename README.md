@@ -10,7 +10,7 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 | `app.js` | Fetches the published CSVs and renders the Members and Events pages |
 | `style.css` | All styling; colours and spacing are tokens at the top |
 | `index.html`, `members/`, `events/` | The three pages |
-| `images/` | Side-panel photo (`bg.jpg`), white logo for the panel (`logo.svg`), browser-tab icon (`icon.svg`) |
+| `images/` | Background photo (`bg.jpg`, about 2400×1600, pre-blurred), medallion logo (`logo.png`), background texture (`overlay.png`), browser-tab icon (`icon.svg`) |
 | `test-data/` | Sample CSVs, handy for local testing or for importing into a new Sheet |
 
 ## How the data flows
@@ -20,8 +20,10 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 - **Events** tab: row 1 holds the headers `event_name`, `date`, `description`, `submitted_by`, and A2 holds this formula, which keeps only today and future events, in date order, without the passcode:
 
   ```
-  =QUERY('Form Responses 1'!A:F, "select E, D, F, C where E is not null and D >= date '"&TEXT(TODAY(),"yyyy-mm-dd")&"' order by D asc format D 'yyyy-mm-dd'", 0)
+  =IFERROR(QUERY('Form Responses 1'!A:F, "select E, D, F, C where E is not null and D >= date '"&TEXT(TODAY(),"yyyy-mm-dd")&"' order by D asc format D 'yyyy-mm-dd'", 0), "")
   ```
+
+  `IFERROR` keeps the tab empty when there are no upcoming events; without it the Sheet publishes `#N/A`, which the site would show as an event.
 
 Only the Members and Events tabs are published (File > Share > Publish to web > Published content & settings: Members, Events). Changes show on the site within a few minutes.
 
