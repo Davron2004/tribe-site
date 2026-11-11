@@ -155,6 +155,13 @@
       const desc = el("p", "desc");
       desc.append(linkify(e.description || ""));
       li.append(date, el("h2", "name", e.event_name), desc);
+      if (e.link) {
+        const a = link("Event link", webUrl(e.link));
+        a.rel = "noopener noreferrer";
+        const links = el("p", "links");
+        links.append(a);
+        li.append(links);
+      }
       if (e.submitted_by) li.append(el("p", "by", "Added by " + e.submitted_by));
       return li;
     }, "events", "No upcoming events.");

@@ -119,6 +119,8 @@ nav a[aria-current] { background: var(--gold-grad); color: var(--on-gold); font-
 .event:first-child { padding-top: 0; border-top: 0; }
 .event .date { display: block; margin-bottom: .375rem; color: var(--gold-light); font-size: .8125rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
 .event .desc { margin-top: .5rem; font-size: 1rem; white-space: pre-line; overflow-wrap: anywhere; }
+.event .links { margin-top: 1rem; }
+.event .links a { font-size: .75rem; }
 .event .by { margin-top: .75rem; color: var(--teal); font-size: .875rem; }
 
 /* Loading / error / empty: <p class="state"> (add .error for failures) */

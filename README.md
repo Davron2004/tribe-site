@@ -16,14 +16,14 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 ## How the data flows
 
 - **Members** tab: typed by hand. Rows with `active` = `no` or an empty `name` are hidden. An optional `photo_url` column (a Google Drive share link or any image URL) shows a photo instead of the initials.
-- **Form Responses 1** tab: filled by the Google Form (timestamp, passcode, name, date, event name, description). Never published.
-- **Events** tab: row 1 holds the headers `event_name`, `date`, `description`, `submitted_by`, and A2 holds this formula, which keeps only today and future events, in date order, without the passcode:
+- **Form Responses 1** tab: filled by the Google Form (timestamp, passcode, name, date, event name, description, event link). Never published.
+- **Events** tab: row 1 holds the headers `event_name`, `date`, `description`, `submitted_by`, `link`, and A2 holds this formula, which keeps only today and future events, in date order, without the passcode:
 
   ```
-  =IFERROR(QUERY('Form Responses 1'!A:F, "select E, D, F, C where E is not null and D >= date '"&TEXT(TODAY(),"yyyy-mm-dd")&"' order by D asc format D 'yyyy-mm-dd'", 0), "")
+  =IFERROR(QUERY('Form Responses 1'!A:G, "select E, D, F, C, G where E is not null and D >= date '"&TEXT(TODAY(),"yyyy-mm-dd")&"' order by D asc format D 'yyyy-mm-dd'", 0), "")
   ```
 
-  `IFERROR` keeps the tab empty when there are no upcoming events; without it the Sheet publishes `#N/A`, which the site would show as an event.
+  `IFERROR` keeps the tab empty when there are no upcoming events; without it the Sheet publishes `#N/A`, which the site would show as an event. Column B (`date`) must stay at Format > Number > Automatic; a number format set by hand shows dates as serial numbers like `46338`. An event with a `link` gets an "Event link" button.
 
 Only the Members and Events tabs are published (File > Share > Publish to web > Published content & settings: Members, Events). Changes show on the site within a few minutes.
 
