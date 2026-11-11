@@ -48,13 +48,16 @@
     return !value ? "" : /^https?:\/\//i.test(value) ? value : "https://" + value;
   }
 
-  // Plain text with every http(s) URL turned into a link element.
+  // Plain text with every URL starting http://, https:// or www. turned into a
+  // link element; www. links get https:// in front for the href.
   function linkify(text) {
     const out = document.createDocumentFragment();
-    text.split(/(https?:\/\/[^\s<>"]+)/).forEach((part, i) => {
+    text.split(/((?:https?:\/\/|\bwww\.)[^\s<>"]+)/i).forEach((part, i) => {
       if (i % 2 === 0) return out.append(part);
       const url = part.replace(/[.,;:!?)\]'"]+$/, ""); // trailing punctuation isn't part of the URL
-      out.append(link(url, url), part.slice(url.length));
+      const a = link(url, /^www\./i.test(url) ? "https://" + url : url);
+      a.rel = "noopener noreferrer";
+      out.append(a, part.slice(url.length));
     });
     return out;
   }
