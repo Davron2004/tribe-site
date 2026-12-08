@@ -10,7 +10,7 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 | `app.js` | Fetches the published CSVs and renders the Members and Events pages |
 | `style.css` | All styling; colours and spacing are tokens at the top |
 | `index.html`, `members/`, `events/` | The three pages |
-| `images/` | Background photo (`bg.jpg`, about 2400×1600, pre-blurred), medallion logo (`logo.png`), background texture (`overlay.png`), browser-tab icon (`icon.svg`) |
+| `images/` | The emblem (`logo.webp`, 480×480; replace it with a new square image of the same name to change the logo) and the browser-tab icon (`icon.svg`) |
 | `test-data/` | Sample CSVs, handy for local testing or for importing into a new Sheet |
 
 ## How the data flows

@@ -7,29 +7,60 @@
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;800&family=Source+Sans+3:wght@400;600&display=swap">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <header class="site">
-    <a class="logo" href="../"><img src="../images/logo.png" alt="The Tribe" width="450" height="480"></a>
+  <header class="topbar">
+    <a class="home" href="../"><img src="../images/logo.webp" alt="" width="480" height="480"><span>The Tribe</span></a>
     <nav>
       <a href="../">About</a>
       <a href="./" aria-current="page">Members</a>
       <a href="../events/">Events</a>
     </nav>
   </header>
-  <main class="panel wide">
-    <div class="head">
+
+  <div class="page">
+    <main>
+      <article class="post head">
+        <header>
+          <div class="title">
+            <h1>Members</h1>
+            <p>The people behind Ottawa's growing businesses</p>
+          </div>
+        </header>
+        <div class="body">
+          <p class="lede">Trusted professionals across accounting, law, wealth management, marketing, technology and more. Click a member to read their story and get in touch.</p>
+        </div>
+      </article>
+      <ul class="grid" id="members"></ul>
+      <p class="state" id="status">Loading…</p>
+    </main>
+
+    <section class="intro">
+      <a class="emblem" href="../"><img src="../images/logo.webp" alt="The Tribe emblem" width="480" height="480"></a>
       <div>
-        <h1 class="major">Members</h1>
-        <p class="lede">The people behind Ottawa's growing businesses.</p>
+        <h2>THE Tribe</h2>
+        <p>Ottawa's B2B networking community</p>
       </div>
-    </div>
-    <ul class="grid" id="members"></ul>
-    <p class="state" id="status">Loading…</p>
-  </main>
-  <footer class="credit">&copy; The Tribe &middot; Design: <a href="https://html5up.net">HTML5 UP</a></footer>
+    </section>
+
+    <aside class="sidebar">
+      <section>
+        <h3>Coming up</h3>
+        <ul class="upcoming" id="upcoming" data-base="../events/"></ul>
+        <p class="state box" id="upcoming-status">Loading…</p>
+      </section>
+      <section>
+        <h3>About</h3>
+        <div class="box">
+          <p>A carefully curated community of business owners and professionals, connected through trust, referrals and a shared commitment to quality.</p>
+          <p class="actions"><a class="btn small" href="../">Learn more</a></p>
+        </div>
+      </section>
+      <p class="credit">&copy; The Tribe &middot; Design: <a href="https://html5up.net">HTML5 UP</a></p>
+    </aside>
+  </div>
 
   <dialog class="modal" id="member" aria-label="Member details">
     <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>

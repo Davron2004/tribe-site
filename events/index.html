@@ -7,36 +7,69 @@
   <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;800&family=Source+Sans+3:wght@400;600&display=swap">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <header class="site">
-    <a class="logo" href="../"><img src="../images/logo.png" alt="The Tribe" width="450" height="480"></a>
+  <header class="topbar">
+    <a class="home" href="../"><img src="../images/logo.webp" alt="" width="480" height="480"><span>The Tribe</span></a>
     <nav>
       <a href="../">About</a>
       <a href="../members/">Members</a>
       <a href="./" aria-current="page">Events</a>
     </nav>
   </header>
-  <main class="panel">
-    <div class="head">
+
+  <div class="page">
+    <main>
+      <article class="post head">
+        <header>
+          <div class="title">
+            <h1>Events</h1>
+            <p>What's coming up, in date order</p>
+          </div>
+        </header>
+        <div class="body">
+          <p class="lede">Mixers, breakfasts and workshops shared by our members.</p>
+          <button class="btn primary add-event" type="button">Add an event</button>
+        </div>
+      </article>
+      <ul id="events"></ul>
+      <p class="state" id="status">Loading…</p>
+    </main>
+
+    <section class="intro">
+      <a class="emblem" href="../"><img src="../images/logo.webp" alt="The Tribe emblem" width="480" height="480"></a>
       <div>
-        <h1 class="major">Events</h1>
-        <p class="lede">What's coming up, in date order.</p>
+        <h2>THE Tribe</h2>
+        <p>Ottawa's B2B networking community</p>
       </div>
-      <button class="btn" type="button" id="add-event">Add an event</button>
-    </div>
-    <ul class="events" id="events"></ul>
-    <p class="state" id="status">Loading…</p>
-  </main>
-  <footer class="credit">&copy; The Tribe &middot; Design: <a href="https://html5up.net">HTML5 UP</a></footer>
+    </section>
+
+    <aside class="sidebar">
+      <section>
+        <h3>Hosting something?</h3>
+        <div class="box">
+          <p>Members can add an event with the members' passcode. It shows up here within a few minutes.</p>
+          <p class="actions"><button class="btn small add-event" type="button">Add an event</button></p>
+        </div>
+      </section>
+      <section>
+        <h3>Our members</h3>
+        <div class="box">
+          <div class="faces" id="faces" data-base="../members/"></div>
+          <p class="actions"><a class="btn small" href="../members/">All members</a></p>
+        </div>
+      </section>
+      <p class="credit">&copy; The Tribe &middot; Design: <a href="https://html5up.net">HTML5 UP</a></p>
+    </aside>
+  </div>
 
   <dialog class="modal" id="event-form" aria-labelledby="event-form-title">
     <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
     <div class="body">
       <h2 id="event-form-title">Add an event</h2>
-      <p class="meta">You'll need the members' passcode. Ask Vivyen if you don't have it.</p>
+      <p class="note">You'll need the members' passcode. Ask Vivyen if you don't have it.</p>
       <iframe class="form-frame" title="Add an event form"></iframe>
       <p class="fine"><a target="_blank" rel="noopener">Open the form in a new tab</a></p>
     </div>
