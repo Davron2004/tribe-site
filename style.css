@@ -5,7 +5,7 @@
    accents #5e42a6 (style1), #5052b5 (style2), #b74e91 (style3). */
 
 /* Welcome: the emblem above the name */
-#intro .emblem { display: block; width: 8em; height: auto; margin: 0 0 1.5em; }
+#intro .emblem { display: block; width: 12em; height: auto; margin: 0 0 1em -.5em; }
 
 /* Loading / empty / error line */
 .state { color: rgba(255, 255, 255, .55); }
@@ -83,7 +83,7 @@ button.close:hover { background: rgba(255, 255, 255, .15); color: #fff !importan
 
 /* Small screens, matching Hyperspace's breakpoints */
 @media screen and (max-width: 736px) {
-  #intro .emblem { width: 6em; }
+  #intro .emblem { width: 9em; }
   .features > section.member { padding: 2em 1.5em 2em 7em; }
   .features > section.member .avatar { --s: 4em; left: 1.5em; top: 2em; }
   .modal .body { padding: 2em 1.5em 1.5em; }
