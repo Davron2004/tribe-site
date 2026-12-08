@@ -14,6 +14,7 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 | `members/`, `events/` | Old addresses; they forward to the Members and Events sections |
 | `images/` | The emblem (`logo.webp`, 480×480; replace it with a new square image of the same name to change the logo), the browser-tab icon (`icon.svg`), and stock photos in `photos/` (see [Photos](#photos)) |
 | `test-data/` | Sample CSVs, handy for local testing or for importing into a new Sheet |
+| `apps-script/member-names.gs` | Google Apps Script for the Sheet (not part of the website): fills the Form's "Your name" dropdown from the Members tab |
 
 ## Photos
 
@@ -44,7 +45,7 @@ Only the Members and Events tabs are published (File > Share > Publish to web > 
 
 ## Everyday tasks for the organizer
 
-- **Add a member:** add a row to Members, then add their name to the "Your name" dropdown in the Form.
+- **Add a member:** add a row to Members. Their name shows up in the Form's "Your name" dropdown a few seconds later (see [Member names in the Form](#member-names-in-the-form)).
 - **Hide a member:** set `active` to `no`.
 - **Add a member photo:** upload it to Google Drive, share it as "Anyone with the link", and paste that share link into the member's `photo_url` cell. Easiest: share one "Member photos" folder that way once, and every photo uploaded into it is ready to use. Square photos look best; without a photo, the member's initials show instead.
 - **Remove an event:** delete its row in Form Responses 1.
@@ -52,12 +53,25 @@ Only the Members and Events tabs are published (File > Share > Publish to web > 
 
 The passcode is light protection that keeps random visitors out; it is not real security.
 
+## Member names in the Form
+
+The Form's "Your name" dropdown is filled from the Members tab by `apps-script/member-names.gs`. It lists the same people the website shows (a name, and `active` not `no`), A–Z. Adding, renaming or hiding a member updates the dropdown a few seconds later. Past responses keep the name they were sent with.
+
+One-time setup, by someone who can edit both the Sheet and the Form:
+
+1. In the Sheet: Extensions > Apps Script. Replace the contents of `Code.gs` with `apps-script/member-names.gs` and save.
+2. In the toolbar, choose `setup` and click Run. Allow access when asked (if Google says the app isn't verified: Advanced > Go to … (unsafe); it's your own script).
+3. Check the Form: the dropdown now lists the members. The Sheet also gets a **Tribe > Update member names in the Form** menu for updating by hand.
+
+The automatic update runs under the account that ran `setup`. If that person loses access, or after moving to the client's account, run `setup` again from an account that has access. If the dropdown question is ever renamed, change `QUESTION_TITLE` at the top of the script to match.
+
 ## Moving to the client's Google account
 
 1. In the Sheet: File > Make a copy (the linked Form is copied with it), or transfer ownership of both files.
 2. In the new Form: Publish, with responders set to "Anyone with the link".
 3. In the new Sheet: Publish to web with only Members and Events selected, then copy each tab's CSV link (Link tab > pick the tab > "Comma-separated values").
 4. Paste the two CSV links and the Form's responder link into `config.js`.
+5. In the new Sheet, set up [Member names in the Form](#member-names-in-the-form) again (copies don't bring their triggers along).
 
 ## Custom domain
 
