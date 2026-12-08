@@ -7,22 +7,23 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 | File | What it is |
 |---|---|
 | `config.js` | The only place with Sheet and Form URLs |
-| `app.js` | Fetches the published CSVs and renders the Members and Events pages |
-| `style.css` | All styling; colours and spacing are tokens at the top |
-| `index.html`, `members/`, `events/` | The three pages |
+| `app.js` | Fetches the published CSVs and fills the Members and Events sections |
+| `assets/` | The [Hyperspace](https://html5up.net/hyperspace) template by HTML5 UP (CC BY 3.0), unchanged: its stylesheet, colours, icon font and scripts |
+| `style.css` | The Tribe's additions to Hyperspace (member cards, event blocks, pop-ups), in Hyperspace's own colours |
+| `index.html` | The site: one page with Welcome, About, Members and Events sections. A member can be linked to directly as `ottawatribe.ca/#their-name`, e.g. `#vivyen-du` |
+| `members/`, `events/` | Old addresses; they forward to the Members and Events sections |
 | `images/` | The emblem (`logo.webp`, 480×480; replace it with a new square image of the same name to change the logo), the browser-tab icon (`icon.svg`), and stock photos in `photos/` (see [Photos](#photos)) |
 | `test-data/` | Sample CSVs, handy for local testing or for importing into a new Sheet |
 
 ## Photos
 
-Free photos from [Unsplash](https://unsplash.com/license) (no attribution required; credited in the footer and here). Each is saved as `<name>-800.webp` and `<name>-1600.webp` in `images/photos/` (`smiles` only at 800). The page headers and sidebar boxes name them in the HTML; events take one each, in turn, from the list at the top of `app.js`.
+Free photos from [Unsplash](https://unsplash.com/license) (no attribution required; credited in the footer and here). Each is saved as `<name>-1600.webp` in `images/photos/`. The About section names three of them in `index.html`; events take one each, in turn, from the `eventPhotos` list in `app.js`.
 
 | Name | Photo | By |
 |---|---|---|
 | `mixer` | [Five people talking at an evening event](https://unsplash.com/photos/five-person-standing-while-talking-each-other-ZDN-G1xBWHY) | Antenna |
 | `crowd` | [People mingling at an indoor event](https://unsplash.com/photos/people-mingling-at-an-indoor-event-with-warm-lighting-OsuDfn4vtLA) | Olena Kholina |
 | `conversation` | [Two business people conversing](https://unsplash.com/photos/two-business-people-conversing-others-observing-w94BC3z_dVY) | Vitaly Gariev |
-| `smiles` | [People socialising in a well-lit space](https://unsplash.com/photos/people-socialize-and-converse-in-a-well-lit-space-bCMpeLcfWPw) | Dwayne joe |
 | `coffee` | [Three people talking over coffee](https://unsplash.com/photos/two-men-and-a-woman-sitting-at-a-table-having-a-conversation-yQhNMgl5Lag) | Vitaly Gariev |
 | `mingling` | [A group of people standing in a room](https://unsplash.com/photos/a-group-of-people-standing-in-a-room-yTsy3PYFPtc) | M ACCELERATOR |
 | `handshake` | [Two people shaking hands](https://unsplash.com/photos/two-people-shaking-hands-n95VMLxqM2I) | Cytonn Photography |

@@ -1,5 +1,5 @@
-// Shared helpers for all pages: fetch a published Sheet as CSV, parse it, and
-// render it. Sheet text is untrusted (anyone with the passcode can type into
+// Fills the Members and Events sections from the published Sheet: fetch each
+// tab as CSV, parse it, and render it. Sheet text is untrusted (anyone with the passcode can type into
 // the form), so it only ever goes in via textContent.
 (function () {
   const cfg = window.TRIBE_CONFIG;
@@ -89,12 +89,10 @@
     return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w400` : value;
   }
 
-  // Initials in a pastel circle (the colour follows from the name, so a person
-  // keeps theirs); if there is a photo_url that loads, the photo replaces them.
+  // Initials in a circle; if there is a photo_url that loads, the photo replaces them.
   function avatar(name, photo) {
     const words = name.split(/\s+/);
-    const hue = [...name].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 4;
-    const node = el("span", "avatar" + (hue ? " c" + (hue + 1) : ""),
+    const node = el("span", "avatar",
       (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : "")).toUpperCase());
     if (photo) {
       const img = new Image();
@@ -106,39 +104,15 @@
   }
 
   // Dates arrive as "2026-12-19" and are read in UTC, so the day never shifts.
-  function parseDate(iso) {
+  function formatDate(iso) {
     const date = new Date(iso + "T00:00:00Z");
-    return isNaN(date) ? null : date;
-  }
-  const longDate = (date) => date.toLocaleDateString("en-US",
-    { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-
-  // "DEC / 19" tile, standing in for a picture.
-  function tile(date) {
-    const node = el("time", "tile");
-    node.dateTime = date.toISOString().slice(0, 10);
-    node.append(el("span", "m", date.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })),
-      el("span", "d", String(date.getUTCDate())));
-    return node;
+    return isNaN(date) ? iso : date.toLocaleDateString("en-US",
+      { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   }
 
-  // Events have no pictures of their own, so each one gets one of these, in turn.
-  const photoBase = new URL("images/photos/", document.querySelector('script[src$="app.js"]').src);
-  const eventPhotos = ["conversation", "crowd", "handshake", "coffee", "mixer"];
-  function eventPhoto(i) {
-    const name = eventPhotos[i % eventPhotos.length];
-    const figure = el("figure", "featured");
-    const img = new Image();
-    img.alt = "";
-    img.loading = "lazy";
-    img.src = new URL(name + "-1600.webp", photoBase).href;
-    img.srcset = `${new URL(name + "-800.webp", photoBase).href} 800w, ${img.src} 1600w`;
-    img.sizes = "(max-width: 1280px) 100vw, 60rem";
-    figure.append(img);
-    return figure;
-  }
-
-  const eventId = (e) => "event-" + slug(e.date + " " + e.event_name);
+  // Events have no pictures of their own, so each one sits beside one of
+  // these (images/photos/<name>-1600.webp), in turn.
+  const eventPhotos = ["crowd", "mingling", "coffee", "conversation", "handshake", "mixer"];
 
   // Fills `list` with one rendered item per row, and turns the status
   // paragraph into the empty or error message as needed.
@@ -163,140 +137,122 @@
   document.querySelectorAll("dialog").forEach((dialog) =>
     dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); }));
 
-  // Sidebar: the next three events, linking to them on the Events page.
-  const upcoming = document.getElementById("upcoming");
-  if (upcoming) {
-    showList(upcoming, document.getElementById("upcoming-status"), loadEvents().then((rows) => rows.slice(0, 3)), (e) => {
-      const a = el("a");
-      a.href = upcoming.dataset.base + "#" + eventId(e);
-      const date = parseDate(e.date);
-      a.append(date ? tile(date) : el("span"), el("span", "title", e.event_name));
-      const li = el("li");
-      li.append(a);
-      return li;
-    }, "events", "No upcoming events yet.");
+  // Members: a link to #their-name opens their details, so a member can be linked to directly.
+  const memberList = document.getElementById("member-list");
+  const dialog = document.getElementById("member");
+  const members = loadMembers();
+  function openMember(m) {
+    const links = el("ul", "actions");
+    const add = (text, href) => { const li = el("li"); li.append(link(text, href, "button small")); links.append(li); };
+    if (m.email) add("Email", "mailto:" + m.email);
+    if (m.linkedin) add("LinkedIn", webUrl(m.linkedin));
+    if (m.website) add("Website", webUrl(m.website));
+    dialog.querySelector(".body").replaceChildren(
+      avatar(m.name, m.photo_url),
+      el("h2", "", m.name),
+      el("p", "role", [m.title, m.company].filter(Boolean).join(", ")),
+      el("p", "bio", m.full_bio || m.short_description),
+      ...(links.children.length ? [links] : []));
+    if (!dialog.open) dialog.showModal();
   }
-
-  // Sidebar: every member's face, linking to their card on the Members page.
-  const faces = document.getElementById("faces");
-  if (faces) {
-    loadMembers().then((rows) => faces.append(...rows.map((m) => {
-      const a = el("a");
-      a.href = faces.dataset.base + "#" + slug(m.name);
-      a.title = m.name;
-      a.setAttribute("aria-label", m.name);
-      a.append(avatar(m.name, m.photo_url));
-      return a;
-    })), (err) => { console.error(err); faces.closest("section").remove(); });
-  }
-
-  const members = document.getElementById("members");
-  if (members) {
-    const dialog = document.getElementById("member");
-    const open = (m) => {
-      const links = el("p", "actions");
-      if (m.email) links.append(link("Email", "mailto:" + m.email, "btn small"));
-      if (m.linkedin) links.append(link("LinkedIn", webUrl(m.linkedin), "btn small"));
-      if (m.website) links.append(link("Website", webUrl(m.website), "btn small"));
-      dialog.querySelector(".body").replaceChildren(
-        avatar(m.name, m.photo_url),
-        el("h2", "", m.name),
-        el("p", "role", [m.title, m.company].filter(Boolean).join(", ")),
-        el("p", "bio", m.full_bio || m.short_description),
-        ...(links.children.length ? [links] : []));
-      if (!dialog.open) dialog.showModal();
+  // Closing clears the #name, so the same member can be opened again.
+  dialog.addEventListener("close", () => {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  });
+  showList(memberList, document.getElementById("member-status"), members, (m, i) => {
+    const section = el("section", "member");
+    section.style.setProperty("--i", i);
+    const name = el("h3");
+    const a = el("a", "", m.name);
+    a.href = "#" + slug(m.name);
+    name.append(a);
+    section.append(avatar(m.name, m.photo_url), name);
+    if (m.company) section.append(el("p", "role", m.company));
+    if (m.short_description) section.append(el("p", "desc", m.short_description));
+    return section;
+  }, "members", "No members yet.").then((rows) => {
+    const openFromHash = () => {
+      const m = rows.find((r) => "#" + slug(r.name) === location.hash);
+      if (m) openMember(m);
     };
-    showList(members, document.getElementById("status"), loadMembers(), (m) => {
-      const card = el("button", "card");
-      card.type = "button";
-      card.append(avatar(m.name, m.photo_url), el("span", "name", m.name), el("span", "role", m.company));
-      if (m.short_description) card.append(el("span", "desc", m.short_description));
-      card.addEventListener("click", () => open(m));
+    openFromHash();
+    addEventListener("hashchange", openFromHash);
+  });
+
+  // Events: one Hyperspace spotlight each (photo beside the text), sliding in
+  // as it scrolls into view, like the About spotlights.
+  const eventList = document.getElementById("event-list");
+  const byName = members.then((rows) => new Map(rows.map((m) => [m.name.toLowerCase(), m])), () => new Map());
+  const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) { entry.target.classList.remove("inactive"); reveal.unobserve(entry.target); }
+  }), { rootMargin: "-10% 0px" });
+  const rows = Promise.all([loadEvents(), byName]).then(([list, people]) => list.map((e) => ({ e, people })));
+  showList(eventList, document.getElementById("event-status"), rows, ({ e, people }, i) => {
+    const section = el("section", "event inactive");
+    const photo = el("span", "image");
+    photo.style.backgroundImage = `url(images/photos/${eventPhotos[i % eventPhotos.length]}-1600.webp)`;
+
+    const inner = el("div", "inner");
+    const when = el("p", "when", formatDate(e.date));
+    inner.append(when, el("h2", "", e.event_name));
+    if (e.submitted_by) {
+      const m = people.get(e.submitted_by.toLowerCase());
+      const by = el("p", "by");
+      const text = el("span", "", "Added by ");
+      text.append(el("strong", "", e.submitted_by));
+      by.append(avatar(e.submitted_by, m && m.photo_url), text);
+      inner.append(by);
+    }
+    const desc = el("p", "desc folded");
+    desc.append(linkify((e.description || "").replace(/\n{3,}/g, "\n\n").trim()));
+    inner.append(desc);
+
+    const actions = el("ul", "actions");
+    if (e.link) {
       const li = el("li");
-      li.id = slug(m.name);
-      li.append(card);
-      return li;
-    }, "members", "No members yet.").then((rows) => {
-      // A face in the sidebar links to members/#their-name: open that member.
-      const openFromHash = () => {
-        const m = rows.find((r) => "#" + slug(r.name) === location.hash);
-        if (m) open(m);
-      };
-      openFromHash();
-      addEventListener("hashchange", openFromHash);
+      const a = link("Event link", webUrl(e.link), "button primary");
+      a.rel = "noopener noreferrer";
+      li.append(a);
+      actions.append(li);
+    }
+    const more = el("button", "more", "Read more");
+    more.type = "button";
+    more.addEventListener("click", () => {
+      more.textContent = desc.classList.toggle("folded") ? "Read more" : "Show less";
     });
-  }
+    const moreItem = el("li", "more-item");
+    moreItem.append(more);
+    actions.append(moreItem);
+    inner.append(actions);
 
-  const events = document.getElementById("events");
-  if (events) {
-    // Members are only needed for the "added by" photo, so the events still show if they fail to load.
-    const byName = loadMembers().then((rows) => new Map(rows.map((m) => [m.name.toLowerCase(), m])), () => new Map());
-    const rows = Promise.all([loadEvents(), byName]).then(([list, people]) => list.map((e) => ({ e, people })));
-    showList(events, document.getElementById("status"), rows, ({ e, people }, i) => {
-      const post = el("li", "post event");
-      post.id = eventId(e);
-      const date = parseDate(e.date);
-
-      const title = el("div", "title");
-      title.append(el("h2", "", e.event_name), el("p", "", date ? longDate(date) : e.date));
-      const meta = el("div", "meta");
-      if (date) meta.append(tile(date));
-      if (e.submitted_by) {
-        const m = people.get(e.submitted_by.toLowerCase());
-        const author = el("p", "author");
-        const text = el("span", "", "Added by");
-        text.append(el("span", "who", e.submitted_by));
-        author.append(text, avatar(e.submitted_by, m && m.photo_url));
-        meta.append(author);
+    const content = el("div", "content");
+    content.append(inner);
+    section.append(photo, content);
+    reveal.observe(section);
+    return section;
+  }, "events", "No upcoming events yet.").then(() => document.fonts.ready).then(() => {
+    // Fold only descriptions that are actually long.
+    eventList.querySelectorAll(".event").forEach((section) => {
+      const desc = section.querySelector(".desc");
+      if (desc.scrollHeight <= desc.clientHeight + 4) {
+        desc.classList.remove("folded");
+        section.querySelector(".more-item").remove();
       }
-      const header = el("header");
-      header.append(title, meta);
-
-      const desc = el("p", "desc folded");
-      desc.append(linkify((e.description || "").replace(/\n{3,}/g, "\n\n").trim()));
-      const body = el("div", "body");
-      body.append(desc);
-
-      const footer = el("footer");
-      if (e.link) {
-        const a = link("Event link", webUrl(e.link), "btn primary small");
-        a.rel = "noopener noreferrer";
-        footer.append(a);
-      }
-      const more = el("button", "more", "Read more");
-      more.type = "button";
-      more.addEventListener("click", () => {
-        more.textContent = desc.classList.toggle("folded") ? "Read more" : "Show less";
-      });
-      footer.append(more);
-
-      post.append(header, eventPhoto(i), body, footer);
-      return post;
-    }, "events", "No upcoming events.").then(() => document.fonts.ready).then(() => {
-      // Fold only descriptions that are actually long (measured once the fonts are in).
-      events.querySelectorAll(".event").forEach((post) => {
-        const desc = post.querySelector(".desc");
-        if (desc.scrollHeight <= desc.clientHeight + 4) {
-          desc.classList.remove("folded");
-          post.querySelector(".more").remove();
-        }
-        const footer = post.querySelector("footer");
-        if (!footer.children.length) footer.remove();
-      });
-      // The sidebar on other pages links to events/#event-...; jump there now that it exists.
-      if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      const actions = section.querySelector(".actions");
+      if (!actions.children.length) actions.remove();
     });
+  });
 
-    const dialog = document.getElementById("event-form");
-    const frame = dialog.querySelector("iframe");
-    dialog.querySelector(".fine a").href = cfg.eventFormUrl;
-    document.querySelectorAll(".add-event").forEach((button) => button.addEventListener("click", () => {
-      if (!frame.src) {
-        const url = new URL(cfg.eventFormUrl, location.href);
-        url.searchParams.set("embedded", "true");
-        frame.src = url.href;
-      }
-      dialog.showModal();
-    }));
-  }
+  // "Add an event" opens the Google Form inside a pop-up (loaded on first use).
+  const formDialog = document.getElementById("event-form");
+  const frame = formDialog.querySelector("iframe");
+  formDialog.querySelector(".fine a").href = cfg.eventFormUrl;
+  document.querySelectorAll(".add-event").forEach((button) => button.addEventListener("click", () => {
+    if (!frame.src) {
+      const url = new URL(cfg.eventFormUrl, location.href);
+      url.searchParams.set("embedded", "true");
+      frame.src = url.href;
+    }
+    formDialog.showModal();
+  }));
 })();

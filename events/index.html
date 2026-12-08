@@ -2,83 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Events · The Tribe</title>
-  <link rel="icon" href="../images/icon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;800&family=Source+Sans+3:wght@400;600&display=swap">
-  <link rel="stylesheet" href="../style.css">
+  <!-- The site is now one page; old links to /events/ land on its Events section. -->
+  <link rel="canonical" href="../#events">
+  <meta http-equiv="refresh" content="0; url=../#events">
+  <script>location.replace("../" + (location.hash || "#events"));</script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="home" href="../"><img src="../images/logo.webp" alt="" width="480" height="480"><span>The Tribe</span></a>
-    <nav>
-      <a href="../">About</a>
-      <a href="../members/">Members</a>
-      <a href="./" aria-current="page">Events</a>
-    </nav>
-  </header>
-
-  <div class="page">
-    <main>
-      <article class="post head">
-        <header>
-          <div class="title">
-            <h1>Events</h1>
-            <p>What's coming up, in date order</p>
-          </div>
-        </header>
-        <figure class="featured"><img src="../images/photos/mingling-1600.webp" srcset="../images/photos/mingling-800.webp 800w, ../images/photos/mingling-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 60rem" alt=""></figure>
-        <div class="body">
-          <p class="lede">Mixers, breakfasts and workshops shared by our members.</p>
-          <button class="btn primary add-event" type="button">Add an event</button>
-        </div>
-      </article>
-      <ul id="events"></ul>
-      <p class="state" id="status">Loading…</p>
-    </main>
-
-    <section class="intro">
-      <a class="emblem" href="../"><img src="../images/logo.webp" alt="The Tribe emblem" width="480" height="480"></a>
-      <div>
-        <h2>THE Tribe</h2>
-        <p>Ottawa's B2B networking community</p>
-      </div>
-    </section>
-
-    <aside class="sidebar">
-      <section>
-        <h3>Hosting something?</h3>
-        <div class="box">
-          <img class="cover" src="../images/photos/coffee-800.webp" alt="" loading="lazy">
-          <p>Members can add an event with the members' passcode. It shows up here within a few minutes.</p>
-          <p class="actions"><button class="btn small add-event" type="button">Add an event</button></p>
-        </div>
-      </section>
-      <section>
-        <h3>Our members</h3>
-        <div class="box">
-          <img class="cover" src="../images/photos/smiles-800.webp" alt="" loading="lazy">
-          <div class="faces" id="faces" data-base="../members/"></div>
-          <p class="actions"><a class="btn small" href="../members/">All members</a></p>
-        </div>
-      </section>
-      <p class="credit">&copy; The Tribe &middot; Design: <a href="https://html5up.net">HTML5 UP</a> &middot; Photos: <a href="https://unsplash.com">Unsplash</a></p>
-    </aside>
-  </div>
-
-  <dialog class="modal" id="event-form" aria-labelledby="event-form-title">
-    <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
-    <div class="body">
-      <h2 id="event-form-title">Add an event</h2>
-      <p class="note">You'll need the members' passcode. Ask Vivyen if you don't have it.</p>
-      <iframe class="form-frame" title="Add an event form"></iframe>
-      <p class="fine"><a target="_blank" rel="noopener">Open the form in a new tab</a></p>
-    </div>
-  </dialog>
-
-  <script src="../config.js"></script>
-  <script src="../app.js"></script>
+  <p><a href="../#events">The Tribe: Events</a></p>
 </body>
 </html>
