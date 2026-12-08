@@ -124,7 +124,7 @@
 
   // Events have no pictures of their own, so each one gets one of these, in turn.
   const photoBase = new URL("images/photos/", document.querySelector('script[src$="app.js"]').src);
-  const eventPhotos = ["mingling", "mixer", "crowd", "conversation", "handshake", "coffee"];
+  const eventPhotos = ["conversation", "crowd", "handshake", "coffee", "mixer"];
   function eventPhoto(i) {
     const name = eventPhotos[i % eventPhotos.length];
     const figure = el("figure", "featured");
