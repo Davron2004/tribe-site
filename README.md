@@ -10,8 +10,23 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 | `app.js` | Fetches the published CSVs and renders the Members and Events pages |
 | `style.css` | All styling; colours and spacing are tokens at the top |
 | `index.html`, `members/`, `events/` | The three pages |
-| `images/` | The emblem (`logo.webp`, 480×480; replace it with a new square image of the same name to change the logo) and the browser-tab icon (`icon.svg`) |
+| `images/` | The emblem (`logo.webp`, 480×480; replace it with a new square image of the same name to change the logo), the browser-tab icon (`icon.svg`), and stock photos in `photos/` (see [Photos](#photos)) |
 | `test-data/` | Sample CSVs, handy for local testing or for importing into a new Sheet |
+
+## Photos
+
+Free photos from [Unsplash](https://unsplash.com/license) (no attribution required; credited in the footer and here). Each is saved as `<name>-800.webp` and `<name>-1600.webp` in `images/photos/` (`smiles` only at 800). The page headers and sidebar boxes name them in the HTML; events take one each, in turn, from the list at the top of `app.js`.
+
+| Name | Photo | By |
+|---|---|---|
+| `mixer` | [Five people talking at an evening event](https://unsplash.com/photos/five-person-standing-while-talking-each-other-ZDN-G1xBWHY) | Antenna |
+| `crowd` | [People mingling at an indoor event](https://unsplash.com/photos/people-mingling-at-an-indoor-event-with-warm-lighting-OsuDfn4vtLA) | Olena Kholina |
+| `conversation` | [Two business people conversing](https://unsplash.com/photos/two-business-people-conversing-others-observing-w94BC3z_dVY) | Vitaly Gariev |
+| `smiles` | [People socialising in a well-lit space](https://unsplash.com/photos/people-socialize-and-converse-in-a-well-lit-space-bCMpeLcfWPw) | Dwayne joe |
+| `toast` | [People raising wine glasses](https://unsplash.com/photos/people-raising-wine-glass-in-selective-focus-photography-ULHxWq8reao) | Al Elmes |
+| `coffee` | [Three people talking over coffee](https://unsplash.com/photos/two-men-and-a-woman-sitting-at-a-table-having-a-conversation-yQhNMgl5Lag) | Vitaly Gariev |
+| `mingling` | [A group of people standing in a room](https://unsplash.com/photos/a-group-of-people-standing-in-a-room-yTsy3PYFPtc) | M ACCELERATOR |
+| `handshake` | [Two people shaking hands](https://unsplash.com/photos/two-people-shaking-hands-n95VMLxqM2I) | Cytonn Photography |
 
 ## How the data flows
 

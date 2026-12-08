@@ -122,6 +122,22 @@
     return node;
   }
 
+  // Events have no pictures of their own, so each one gets one of these, in turn.
+  const photoBase = new URL("images/photos/", document.querySelector('script[src$="app.js"]').src);
+  const eventPhotos = ["mingling", "mixer", "crowd", "conversation", "handshake", "coffee"];
+  function eventPhoto(i) {
+    const name = eventPhotos[i % eventPhotos.length];
+    const figure = el("figure", "featured");
+    const img = new Image();
+    img.alt = "";
+    img.loading = "lazy";
+    img.src = new URL(name + "-1600.webp", photoBase).href;
+    img.srcset = `${new URL(name + "-800.webp", photoBase).href} 800w, ${img.src} 1600w`;
+    img.sizes = "(max-width: 1280px) 100vw, 60rem";
+    figure.append(img);
+    return figure;
+  }
+
   const eventId = (e) => "event-" + slug(e.date + " " + e.event_name);
 
   // Fills `list` with one rendered item per row, and turns the status
@@ -216,7 +232,7 @@
     // Members are only needed for the "added by" photo, so the events still show if they fail to load.
     const byName = loadMembers().then((rows) => new Map(rows.map((m) => [m.name.toLowerCase(), m])), () => new Map());
     const rows = Promise.all([loadEvents(), byName]).then(([list, people]) => list.map((e) => ({ e, people })));
-    showList(events, document.getElementById("status"), rows, ({ e, people }) => {
+    showList(events, document.getElementById("status"), rows, ({ e, people }, i) => {
       const post = el("li", "post event");
       post.id = eventId(e);
       const date = parseDate(e.date);
@@ -254,7 +270,7 @@
       });
       footer.append(more);
 
-      post.append(header, body, footer);
+      post.append(header, eventPhoto(i), body, footer);
       return post;
     }, "events", "No upcoming events.").then(() => document.fonts.ready).then(() => {
       // Fold only descriptions that are actually long (measured once the fonts are in).

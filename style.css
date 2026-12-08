@@ -97,6 +97,18 @@ strong { font-weight: 600; }
 .post .body:has(+ footer) { padding-bottom: 1.75rem; }
 .post > footer { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding: 0 var(--pad) var(--pad); }
 
+/* Photos (Unsplash, in images/photos as -800 and -1600 wide WebP):
+   a wide one at the top of a card, a pair inside the About text, and one heading a sidebar box */
+.featured { margin: 0; overflow: hidden; border-bottom: 1px solid var(--line); }
+.featured img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; transition: transform .8s ease; }
+.post:hover .featured img { transform: scale(1.03); }
+.event .featured img { aspect-ratio: 3 / 1; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.25rem 0; }
+.pair img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.box .cover { display: block; width: calc(100% + 3rem); max-width: none; margin: -1.5rem -1.5rem 1.5rem; aspect-ratio: 16 / 10;
+  object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+.box .cover[src*="smiles"] { object-position: center 30%; }
+
 /* "Added by": name beside the member's photo */
 .author { display: flex; align-items: center; gap: .75rem; color: var(--muted); font: 400 .65rem/1.5 var(--display);
   letter-spacing: .2em; text-transform: uppercase; }
@@ -215,4 +227,6 @@ strong { font-weight: 600; }
   .post .meta .tile { --s: 3.5rem; }
   .post .body { padding: 1.5rem var(--pad) var(--pad); }
   .post .body:has(+ footer) { padding-bottom: 1.25rem; }
+  .featured img, .event .featured img { aspect-ratio: 16 / 9; }
+  .pair { gap: .5rem; margin: 1.75rem 0; }
 }
