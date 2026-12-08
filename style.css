@@ -31,17 +31,30 @@
 .features > section.member .desc { margin: 0; }
 #member-list:empty { display: none; }
 
-/* Events: Hyperspace "spotlights", one per event, beside one of the photos in turn */
-#event-list > section:nth-child(3n + 2) { background-color: rgba(0, 0, 0, .05); }
-#event-list > section:nth-child(3n) { background-color: rgba(0, 0, 0, .1); }
-.event .when { margin: 0 0 .75em; color: #fff; font-size: .7em; font-weight: bold; letter-spacing: .25em; text-transform: uppercase; }
-.event h2 { overflow-wrap: anywhere; }
-.event .by { display: flex; align-items: center; gap: .75em; margin: 0 0 1.5em; font-size: .9em; }
-.event .by .avatar { --s: 2.5em; font-size: .8em; }
+/* Events: one card per event, in Hyperspace's "features" look (thin white border on a faint
+   white well), with a calendar leaf on the left in place of a picture */
+.event-list { display: grid; gap: 1.5em; margin: 0 0 2em; }
+.event { display: grid; grid-template-columns: 9em minmax(0, 1fr); border: solid 1px rgba(255, 255, 255, .15); border-radius: .25em;
+  background: rgba(255, 255, 255, .05); box-shadow: 0 1em 2.5em -1.5em rgba(0, 0, 0, .35); overflow: hidden;
+  transition: border-color .2s ease, opacity .6s ease, transform .6s ease; }
+.event:hover { border-color: rgba(255, 255, 255, .35); }
+.event.inactive { opacity: 0; transform: translateY(1em); }
+.event .date { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2em 1em;
+  border-right: solid 1px rgba(255, 255, 255, .15); background: rgba(0, 0, 0, .1); color: #fff; line-height: 1; text-align: center; }
+.event .date .month { font-size: .7em; font-weight: bold; letter-spacing: .25em; padding-left: .25em; text-transform: uppercase; }
+.event .date .day { margin: .2em 0 .25em; font-size: 3em; font-weight: bold; }
+.event .date .weekday, .event .date .year { color: rgba(255, 255, 255, .55); font-size: .65em; letter-spacing: .15em; padding-left: .15em; text-transform: uppercase; }
+.event .date .year { margin-top: .5em; }
+.event .details { padding: 2.25em 2.5em 1.25em; }
+.event .badge { display: inline-block; margin: 0 0 1em; padding: .35em 1em .35em 1.25em; border-radius: 3em; background: #b74e91; color: #fff;
+  font-size: .55em; font-weight: bold; letter-spacing: .25em; line-height: 1.75; text-transform: uppercase; }
+.event h3 { margin: 0 0 .75em; font-size: 1.25em; overflow-wrap: anywhere; }
+.event .by { display: flex; align-items: center; gap: .75em; margin: 0 0 1.25em; font-size: .9em; }
+.event .by .avatar { --s: 2.25em; font-size: .75em; }
 .event .by strong { color: #fff; }
-.event .desc { white-space: pre-line; overflow-wrap: anywhere; }
-.event .desc.folded { max-height: 11em; overflow: hidden; mask-image: linear-gradient(#000 55%, transparent); }
-.event .actions { align-items: center; }
+.event .desc { margin: 0 0 1.25em; white-space: pre-line; overflow-wrap: anywhere; }
+.event .desc.folded { max-height: 9em; overflow: hidden; mask-image: linear-gradient(#000 55%, transparent); }
+.event .actions { align-items: center; margin-bottom: 1em; }
 
 /* "Read more" is a plain text link, not one of Hyperspace's round buttons */
 button.more { height: auto; padding: 0; border: 0 !important; background: none; color: #fff !important; font-size: .6em; line-height: 2; }
@@ -74,6 +87,12 @@ button.close:hover { background: rgba(255, 255, 255, .15); color: #fff !importan
   .features > section.member { padding: 2em 1.5em 2em 7em; }
   .features > section.member .avatar { --s: 4em; left: 1.5em; top: 2em; }
   .modal .body { padding: 2em 1.5em 1.5em; }
+  .event { grid-template-columns: minmax(0, 1fr); }
+  .event .date { flex-direction: row; justify-content: flex-start; gap: .75em; padding: 1em 1.5em; border-right: 0;
+    border-bottom: solid 1px rgba(255, 255, 255, .15); }
+  .event .date .day { margin: 0; font-size: 1.6em; }
+  .event .date .year { margin-top: 0; }
+  .event .details { padding: 1.5em 1.5em .75em; }
 }
 @media screen and (max-width: 480px) {
   .features > section.member { padding: 2em 1.5em; }

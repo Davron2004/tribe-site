@@ -18,15 +18,12 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 
 ## Photos
 
-Free photos from [Unsplash](https://unsplash.com/license) (no attribution required; credited in the footer and here). Each is saved as `<name>-1600.webp` in `images/photos/`. The About section names three of them in `index.html`; events take one each, in turn, from the `eventPhotos` list in `app.js`.
+Free photos from [Unsplash](https://unsplash.com/license) (no attribution required; credited in the footer and here). Each is saved as `<name>-1600.webp` in `images/photos/`. The About section names them in `index.html`. Events have no photos: each is a card with a date leaf.
 
 | Name | Photo | By |
 |---|---|---|
 | `mixer` | [Five people talking at an evening event](https://unsplash.com/photos/five-person-standing-while-talking-each-other-ZDN-G1xBWHY) | Antenna |
-| `crowd` | [People mingling at an indoor event](https://unsplash.com/photos/people-mingling-at-an-indoor-event-with-warm-lighting-OsuDfn4vtLA) | Olena Kholina |
 | `conversation` | [Two business people conversing](https://unsplash.com/photos/two-business-people-conversing-others-observing-w94BC3z_dVY) | Vitaly Gariev |
-| `coffee` | [Three people talking over coffee](https://unsplash.com/photos/two-men-and-a-woman-sitting-at-a-table-having-a-conversation-yQhNMgl5Lag) | Vitaly Gariev |
-| `mingling` | [A group of people standing in a room](https://unsplash.com/photos/a-group-of-people-standing-in-a-room-yTsy3PYFPtc) | M ACCELERATOR |
 | `handshake` | [Two people shaking hands](https://unsplash.com/photos/two-people-shaking-hands-n95VMLxqM2I) | Cytonn Photography |
 
 ## How the data flows

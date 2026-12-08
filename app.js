@@ -104,15 +104,24 @@
   }
 
   // Dates arrive as "2026-12-19" and are read in UTC, so the day never shifts.
-  function formatDate(iso) {
+  function parseDate(iso) {
     const date = new Date(iso + "T00:00:00Z");
-    return isNaN(date) ? iso : date.toLocaleDateString("en-US",
-      { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return isNaN(date) ? null : date;
   }
+  const dateText = (date, options) => date.toLocaleDateString("en-US", { ...options, timeZone: "UTC" });
 
-  // Events have no pictures of their own, so each one sits beside one of
-  // these (images/photos/<name>-1600.webp), in turn.
-  const eventPhotos = ["crowd", "mingling", "coffee", "conversation", "handshake", "mixer"];
+  // Calendar leaf for an event: month, day number, weekday (and the year when it isn't this year).
+  function dateBlock(iso) {
+    const node = el("time", "date");
+    const date = parseDate(iso);
+    if (!date) { node.textContent = iso; return node; }
+    node.dateTime = iso;
+    node.append(el("span", "month", dateText(date, { month: "short" })),
+      el("span", "day", String(date.getUTCDate())),
+      el("span", "weekday", dateText(date, { weekday: "long" })));
+    if (date.getUTCFullYear() !== new Date().getFullYear()) node.append(el("span", "year", String(date.getUTCFullYear())));
+    return node;
+  }
 
   // Fills `list` with one rendered item per row, and turns the status
   // paragraph into the empty or error message as needed.
@@ -179,22 +188,19 @@
     addEventListener("hashchange", openFromHash);
   });
 
-  // Events: one Hyperspace spotlight each (photo beside the text), sliding in
-  // as it scrolls into view, like the About spotlights.
+  // Events: one card each, a calendar leaf beside the details; the first is marked "Next up".
+  // Cards fade up as they scroll into view.
   const eventList = document.getElementById("event-list");
   const byName = members.then((rows) => new Map(rows.map((m) => [m.name.toLowerCase(), m])), () => new Map());
   const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (entry.isIntersecting) { entry.target.classList.remove("inactive"); reveal.unobserve(entry.target); }
-  }), { rootMargin: "-10% 0px" });
+  }), { rootMargin: "0px 0px -10% 0px" });
   const rows = Promise.all([loadEvents(), byName]).then(([list, people]) => list.map((e) => ({ e, people })));
   showList(eventList, document.getElementById("event-status"), rows, ({ e, people }, i) => {
-    const section = el("section", "event inactive");
-    const photo = el("span", "image");
-    photo.style.backgroundImage = `url(images/photos/${eventPhotos[i % eventPhotos.length]}-1600.webp)`;
-
-    const inner = el("div", "inner");
-    const when = el("p", "when", formatDate(e.date));
-    inner.append(when, el("h2", "", e.event_name));
+    const section = el("article", "event inactive");
+    const inner = el("div", "details");
+    if (i === 0) inner.append(el("p", "badge", "Next up"));
+    inner.append(el("h3", "", e.event_name));
     if (e.submitted_by) {
       const m = people.get(e.submitted_by.toLowerCase());
       const by = el("p", "by");
@@ -225,9 +231,7 @@
     actions.append(moreItem);
     inner.append(actions);
 
-    const content = el("div", "content");
-    content.append(inner);
-    section.append(photo, content);
+    section.append(dateBlock(e.date), inner);
     reveal.observe(section);
     return section;
   }, "events", "No upcoming events yet.").then(() => document.fonts.ready).then(() => {
