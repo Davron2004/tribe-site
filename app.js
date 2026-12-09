@@ -247,6 +247,14 @@
     });
   });
 
+  // Nav: highlight the link for the part in the middle of the screen (data-nav names the link).
+  const navItems = document.querySelectorAll("ul.links a");
+  const spy = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navItems.forEach((a) => a.parentElement.classList.toggle("active", a.hash === "#" + entry.target.dataset.nav));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("[data-nav]").forEach((part) => spy.observe(part));
+
   // "Add an event" opens the Google Form inside a pop-up (loaded on first use).
   const formDialog = document.getElementById("event-form");
   const frame = formDialog.querySelector("iframe");

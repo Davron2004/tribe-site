@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-	Layout and colours: Hyperspace by HTML5 UP (html5up.net, CC BY 3.0), used as is.
+	Layout and colours: Massively by HTML5 UP (html5up.net, CC BY 3.0), used as is.
 	The Tribe's own additions are in style.css and app.js.
 -->
 <html lang="en">
@@ -15,104 +15,96 @@
 </head>
 <body class="is-preload">
 
-	<!-- Sidebar (a bar along the top on tablets; hidden on phones) -->
-	<section id="sidebar">
-		<div class="inner">
-			<nav>
-				<ul>
-					<li><a href="#intro">Welcome</a></li>
-					<li><a href="#about">About</a></li>
-					<li><a href="#members">Members</a></li>
-					<li><a href="#events">Events</a></li>
-				</ul>
-			</nav>
-		</div>
-	</section>
-
-	<div id="wrapper">
+	<div id="wrapper" class="fade-in">
 
 		<!-- Welcome -->
-		<section id="intro" class="wrapper style1 fullscreen fade-up">
-			<div class="inner">
-				<img class="emblem" src="images/logo.webp" alt="The Tribe emblem" width="480" height="480">
-				<h1>THE Tribe</h1>
-				<p>Ottawa's B2B networking community.<br>
-				Where masterminds level up.</p>
-				<ul class="actions">
-					<li><a href="#about" class="button scrolly">Learn more</a></li>
-					<li><a href="#events" class="button primary scrolly">Upcoming events</a></li>
-				</ul>
-			</div>
-		</section>
+		<div id="intro">
+			<img class="emblem" src="images/logo.webp" alt="The Tribe emblem" width="480" height="480">
+			<h1>THE Tribe</h1>
+			<p>Ottawa's B2B networking community.<br>
+			Where masterminds level up.</p>
+			<ul class="actions">
+				<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
+			</ul>
+		</div>
 
-		<!-- About: the text never changes; each part sits beside a photo -->
-		<section id="about" class="wrapper style2 spotlights">
-			<section>
-				<span class="image"><img src="images/photos/mixer-1600.webp" alt="" data-position="center center"></span>
-				<div class="content">
-					<div class="inner">
-						<h2>Who we are</h2>
-						<p>THE Tribe is a carefully curated community of business owners, professionals, entrepreneurs, and industry leaders who are committed to excellence in their fields.</p>
-						<p>Founded by Vivyen Du, THE Tribe was created to bring together a trusted network of professionals across key industries, making it easier for businesses to connect with the right people when it matters most. Instead of searching blindly for reliable service providers, clients and business owners gain access to a community where relationships, reputation, and results matter.</p>
-					</div>
-				</div>
-			</section>
-			<section>
-				<span class="image"><img src="images/photos/conversation-1600.webp" alt="" data-position="center 30%"></span>
-				<div class="content">
-					<div class="inner">
+		<header id="header">
+			<a href="#intro" class="logo scrolly">THE Tribe</a>
+		</header>
+
+		<!-- Nav: the link for the part being read is highlighted (app.js) -->
+		<nav id="nav">
+			<ul class="links">
+				<li class="active"><a href="#about" class="scrolly">About</a></li>
+				<li><a href="#members" class="scrolly">Members</a></li>
+				<li><a href="#events" class="scrolly">Events</a></li>
+			</ul>
+		</nav>
+
+		<div id="main">
+
+			<!-- About: the text never changes -->
+			<article class="post featured" id="about" data-nav="about">
+				<header class="major">
+					<span class="date">About THE Tribe</span>
+					<h2>Who we are</h2>
+					<p>THE Tribe is a carefully curated community of business owners, professionals, entrepreneurs, and industry leaders who are committed to excellence in their fields.</p>
+				</header>
+				<span class="image main"><img src="images/photos/mixer-1600.webp" alt="People talking at a networking event"></span>
+				<p>Founded by Vivyen Du, THE Tribe was created to bring together a trusted network of professionals across key industries, making it easier for businesses to connect with the right people when it matters most. Instead of searching blindly for reliable service providers, clients and business owners gain access to a community where relationships, reputation, and results matter.</p>
+			</article>
+
+			<section class="posts" data-nav="about">
+				<article>
+					<header>
 						<h2>Who you'll meet</h2>
-						<p>Within THE Tribe, you will find experienced professionals in areas such as accounting, legal services, wealth management, mental health, marketing, technology, sales/business consulting, commercial insurance and more &mdash; all connected through a shared commitment to quality, integrity, and delivering real value to the clients they serve.</p>
-						<ul class="actions">
-							<li><a href="#members" class="button scrolly">Meet the members</a></li>
-						</ul>
-					</div>
-				</div>
-			</section>
-			<section>
-				<span class="image"><img src="images/photos/handshake-1600.webp" alt="" data-position="center center"></span>
-				<div class="content">
-					<div class="inner">
+					</header>
+					<span class="image fit"><img src="images/photos/conversation-1600.webp" alt="Two professionals in conversation"></span>
+					<p>Within THE Tribe, you will find experienced professionals in areas such as accounting, legal services, wealth management, mental health, marketing, technology, sales/business consulting, commercial insurance and more &mdash; all connected through a shared commitment to quality, integrity, and delivering real value to the clients they serve.</p>
+					<ul class="actions special">
+						<li><a href="#members" class="button scrolly">Meet the members</a></li>
+					</ul>
+				</article>
+				<article>
+					<header>
 						<h2>Why it works</h2>
-						<p>THE Tribe is designed to simplify access to trusted expertise. Whether you are looking to solve a problem, grow your business, or find the right partner to support your next stage of growth, THE Tribe connects you directly to professionals who are already aligned through trust and referral relationships.</p>
-						<p>At its core, THE Tribe exists to bring together the best of the best &mdash; professionals who believe that by supporting one another, sharing knowledge, and holding themselves to a higher standard, everyone benefits, especially the clients and communities they serve.</p>
-					</div>
-				</div>
+					</header>
+					<span class="image fit"><img src="images/photos/handshake-1600.webp" alt="A handshake across a table"></span>
+					<p>THE Tribe is designed to simplify access to trusted expertise. Whether you are looking to solve a problem, grow your business, or find the right partner to support your next stage of growth, THE Tribe connects you directly to professionals who are already aligned through trust and referral relationships.</p>
+					<p>At its core, THE Tribe exists to bring together the best of the best &mdash; professionals who believe that by supporting one another, sharing knowledge, and holding themselves to a higher standard, everyone benefits, especially the clients and communities they serve.</p>
+				</article>
 			</section>
-		</section>
 
-		<!-- Members: filled from the Members tab of the Sheet -->
-		<section id="members" class="wrapper style3 fade-up">
-			<div class="inner">
-				<h2>Members</h2>
-				<p>The people behind Ottawa's growing businesses. Click a member to read their story and get in touch.</p>
-				<div class="features" id="member-list"></div>
+			<!-- Members: filled from the Members tab of the Sheet -->
+			<article class="post" id="members" data-nav="members">
+				<header class="major">
+					<h2>Members</h2>
+					<p>The people behind Ottawa's growing businesses. Click a member to read their story and get in touch.</p>
+				</header>
+				<div class="members" id="member-list"></div>
 				<p class="state" id="member-status">Loading…</p>
-			</div>
-		</section>
+			</article>
 
-		<!-- Events: filled from the Events tab of the Sheet, one card per event -->
-		<section id="events" class="wrapper style1">
-			<div class="inner">
-				<h2>Events</h2>
-				<p>What's coming up, in date order. Hosting something? Members can add an event with the members' passcode.</p>
-				<ul class="actions">
+			<!-- Events: filled from the Events tab of the Sheet, one card per event -->
+			<article class="post" id="events" data-nav="events">
+				<header class="major">
+					<h2>Events</h2>
+					<p>What's coming up, in date order. Hosting something? Members can add an event with the members' passcode.</p>
+				</header>
+				<ul class="actions special">
 					<li><button type="button" class="button primary add-event">Add an event</button></li>
 				</ul>
 				<p class="state" id="event-status">Loading…</p>
 				<div class="event-list" id="event-list"></div>
-			</div>
-		</section>
+			</article>
+
+		</div>
+
+		<div id="copyright">
+			<ul><li>&copy; THE Tribe</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li><li>Photos: <a href="https://unsplash.com">Unsplash</a></li></ul>
+		</div>
 
 	</div>
-
-	<footer id="footer" class="wrapper style1-alt">
-		<div class="inner">
-			<ul class="menu">
-				<li>&copy; The Tribe</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li><li>Photos: <a href="https://unsplash.com">Unsplash</a></li>
-			</ul>
-		</div>
-	</footer>
 
 	<dialog class="modal" id="member" aria-label="Member details">
 		<form method="dialog"><button class="close" aria-label="Close">&times;</button></form>

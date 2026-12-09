@@ -8,8 +8,8 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 |---|---|
 | `config.js` | The only place with Sheet and Form URLs |
 | `app.js` | Fetches the published CSVs and fills the Members and Events sections |
-| `assets/` | The [Hyperspace](https://html5up.net/hyperspace) template by HTML5 UP (CC BY 3.0), unchanged: its stylesheet, colours, icon font and scripts |
-| `style.css` | The Tribe's additions to Hyperspace (member cards, event blocks, pop-ups), in Hyperspace's own colours |
+| `assets/` | The [Massively](https://html5up.net/massively) template by HTML5 UP (CC BY 3.0), unchanged: its stylesheet, colours, fonts, icon font and scripts |
+| `style.css` | The Tribe's additions to Massively (page background photo, member cards, event cards, pop-ups), in Massively's own colours |
 | `index.html` | The site: one page with Welcome, About, Members and Events sections. A member can be linked to directly as `ottawatribe.ca/#their-name`, e.g. `#vivyen-du` |
 | `members/`, `events/` | Old addresses; they forward to the Members and Events sections |
 | `images/` | The emblem (`logo.webp`, 480×480; replace it with a new square image of the same name to change the logo), the browser-tab icon (`icon.svg`), and stock photos in `photos/` (see [Photos](#photos)) |
