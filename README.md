@@ -8,7 +8,7 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 |---|---|
 | `config.js` | The only place with Sheet and Form URLs |
 | `app.js` | Fetches the published CSVs and fills the Members and Events sections |
-| `assets/` | The [Massively](https://html5up.net/massively) template by HTML5 UP (CC BY 3.0), unchanged: its stylesheet, colours, fonts, icon font and scripts |
+| `assets/` | The [Massively](https://html5up.net/massively) template by HTML5 UP (CC BY 3.0): its stylesheet, colours, fonts, icon font and scripts, unchanged except that the accent colour `#18bfef` is replaced by the emblem's blue, `#2468ad` |
 | `style.css` | The Tribe's additions to Massively (page background photo, member cards, event cards, pop-ups), in Massively's own colours |
 | `index.html` | The site: one page with Welcome, About, Members and Events sections. A member can be linked to directly as `ottawatribe.ca/#their-name`, e.g. `#vivyen-du` |
 | `members/`, `events/` | Old addresses; they forward to the Members and Events sections |

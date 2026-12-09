@@ -1,7 +1,8 @@
-/* The Tribe's additions to Massively (assets/css/main.css, used as is).
+/* The Tribe's additions to Massively (assets/css/main.css, used as is, except that its
+   accent #18bfef is replaced everywhere by the emblem's blue #2468ad).
    Only Massively's own palette and fonts are used here:
    page #ffffff, text #212931, light text #909498, borders #eeeeee, wells #f5f5f5,
-   dark #212931 / #1e252d, accent #18bfef; headings in Source Sans Pro 900, text in Merriweather. */
+   dark #212931 / #1e252d, accent #2468ad (the emblem's blue); headings in Source Sans Pro 900, text in Merriweather. */
 
 /* The page background is one of our networking photos, under Massively's dotted overlay */
 #wrapper > .bg {
@@ -30,12 +31,12 @@
 .members:empty { display: none; }
 .member { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.5rem; align-content: start;
   padding: 2rem; border: solid 2px #eeeeee; transition: border-color .2s ease-in-out; }
-.member:hover { border-color: #18bfef; }
+.member:hover { border-color: #2468ad; }
 .member .avatar { grid-row: 1 / span 3; }
 .member h3 { margin: .25rem 0 .5rem; font-size: 1rem; }
 .member h3 a { border: 0; }
 .member h3 a::after { content: ""; position: absolute; inset: 0; }
-.member:hover h3 a { color: #18bfef; }
+.member:hover h3 a { color: #2468ad; }
 .member p { margin: 0 0 .5rem; text-align: left; }
 .member .role { color: #212931; font-size: .8rem; font-weight: 700; }
 .member .desc { color: #909498; font-size: .8rem; line-height: 1.75; }
@@ -45,7 +46,7 @@
 .event { display: grid; grid-template-columns: 9rem minmax(0, 1fr); border: solid 2px #eeeeee;
   box-shadow: 0 1rem 2rem -1.5rem rgba(33, 41, 49, .35);
   transition: border-color .2s ease-in-out, opacity .6s ease, transform .6s ease; }
-.event:hover { border-color: #18bfef; }
+.event:hover { border-color: #2468ad; }
 .event.inactive { opacity: 0; transform: translateY(1rem); }
 .event .date { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem;
   background: #212931; color: #ffffff; font-family: "Source Sans Pro", Helvetica, sans-serif; font-weight: 900; line-height: 1;
@@ -55,7 +56,7 @@
 .event .date .weekday, .event .date .year { color: rgba(255, 255, 255, .5); font-size: .7rem; letter-spacing: .15em; padding-left: .15em; }
 .event .date .year { margin-top: .5rem; }
 .event .details { padding: 2rem 2.5rem 1rem; }
-.event .badge { display: inline-block; margin: 0 0 1rem; padding: .3rem .9rem .3rem 1.1rem; background: #18bfef; color: #ffffff;
+.event .badge { display: inline-block; margin: 0 0 1rem; padding: .3rem .9rem .3rem 1.1rem; background: #2468ad; color: #ffffff;
   font-family: "Source Sans Pro", Helvetica, sans-serif; font-size: .7rem; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
 .event h3 { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.2; overflow-wrap: anywhere; }
 .event .by { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.25rem; color: #909498; font-size: .8rem; text-align: left; }
@@ -67,7 +68,7 @@
 
 /* "Read more" is a plain text link, not one of Massively's outlined buttons */
 button.more { height: auto; padding: 0; background: none; box-shadow: none !important; color: #909498 !important; line-height: 2; }
-button.more:hover { background: none !important; color: #18bfef !important; }
+button.more:hover { background: none !important; color: #2468ad !important; }
 
 /* Pop-ups: <dialog class="modal"> with a form[method=dialog] close button */
 .modal { width: min(38rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; overflow: hidden;
@@ -84,7 +85,7 @@ button.more:hover { background: none !important; color: #18bfef !important; }
 button.close { position: absolute; top: 1rem; right: 1rem; z-index: 1; width: 2.75rem; height: 2.75rem; padding: 0;
   border-radius: 50%; background: #f5f5f5; box-shadow: none !important; color: #212931 !important;
   font-family: inherit; font-size: 1.5rem; font-weight: 300; letter-spacing: 0; line-height: 2.75rem; }
-button.close:hover { background: #eeeeee !important; color: #18bfef !important; }
+button.close:hover { background: #eeeeee !important; color: #2468ad !important; }
 .form-frame { display: block; width: 100%; height: min(32rem, 65dvh); border: solid 2px #eeeeee; background: #ffffff; }
 
 /* Small screens, matching Massively's breakpoints */
