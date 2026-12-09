@@ -188,61 +188,79 @@
     addEventListener("hashchange", openFromHash);
   });
 
-  // Events: one card each, a calendar leaf beside the details; the first is marked "Next up".
-  // Cards fade up as they scroll into view.
+  // Events: one compact row each, so most of the list fits on one screen: a small date leaf,
+  // the name, the first line of the description (usually the time and place) and who added it.
+  // "Details" opens the rest of the description. The first event is marked "Next up".
   const eventList = document.getElementById("event-list");
   const byName = members.then((rows) => new Map(rows.map((m) => [m.name.toLowerCase(), m])), () => new Map());
   const reveal = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (entry.isIntersecting) { entry.target.classList.remove("inactive"); reveal.unobserve(entry.target); }
-  }), { rootMargin: "0px 0px -10% 0px" });
+  }), { rootMargin: "0px 0px -5% 0px" });
   const rows = Promise.all([loadEvents(), byName]).then(([list, people]) => list.map((e) => ({ e, people })));
   showList(eventList, document.getElementById("event-status"), rows, ({ e, people }, i) => {
-    const section = el("article", "event inactive");
+    const row = el("article", "event inactive");
     const inner = el("div", "details");
-    if (i === 0) inner.append(el("p", "badge", "Next up"));
-    inner.append(el("h3", "", e.event_name));
+    const title = el("h3", "", e.event_name);
+    if (i === 0) title.append(el("span", "badge", "Next up"));
+    inner.append(title);
+
+    const text = (e.description || "").replace(/\n{3,}/g, "\n\n").trim();
+    const lines = text.split("\n");
+    const first = lines.shift() || "";
+    const rest = lines.join("\n").trim();
+    if (first) {
+      const summary = el("p", "summary");
+      summary.append(linkify(first));
+      inner.append(summary);
+    }
     if (e.submitted_by) {
       const m = people.get(e.submitted_by.toLowerCase());
       const by = el("p", "by");
-      const text = el("span", "", "Added by ");
-      text.append(el("strong", "", e.submitted_by));
-      by.append(avatar(e.submitted_by, m && m.photo_url), text);
+      const name = el("span", "", "Added by ");
+      name.append(el("strong", "", e.submitted_by));
+      by.append(avatar(e.submitted_by, m && m.photo_url), name);
       inner.append(by);
     }
-    const desc = el("p", "desc folded");
-    desc.append(linkify((e.description || "").replace(/\n{3,}/g, "\n\n").trim()));
-    inner.append(desc);
+    let desc = null;
+    if (rest) {
+      desc = el("p", "desc");
+      desc.hidden = true;
+      desc.append(linkify(rest));
+    }
 
-    const actions = el("ul", "actions");
+    const actions = el("ul", "actions fixed"); // "fixed": Massively keeps them in a row on phones
     if (e.link) {
       const li = el("li");
-      const a = link("Event link", webUrl(e.link), "button primary");
+      const a = link("Event link", webUrl(e.link), "button small primary");
       a.rel = "noopener noreferrer";
       li.append(a);
       actions.append(li);
     }
-    const more = el("button", "more", "Read more");
+    // "Details" shows the rest of the description, and the whole first line if it was cut short.
+    const more = el("button", "more", "Details");
     more.type = "button";
+    more.setAttribute("aria-expanded", "false");
     more.addEventListener("click", () => {
-      more.textContent = desc.classList.toggle("folded") ? "Read more" : "Show less";
+      const open = row.classList.toggle("open");
+      if (desc) desc.hidden = !open;
+      more.textContent = open ? "Hide" : "Details";
+      more.setAttribute("aria-expanded", String(open));
     });
     const moreItem = el("li", "more-item");
     moreItem.append(more);
     actions.append(moreItem);
-    inner.append(actions);
 
-    section.append(dateBlock(e.date), inner);
-    reveal.observe(section);
-    return section;
+    row.append(dateBlock(e.date), inner, actions);
+    if (desc) row.append(desc);
+    reveal.observe(row);
+    return row;
   }, "events", "No upcoming events yet.").then(() => document.fonts.ready).then(() => {
-    // Fold only descriptions that are actually long.
-    eventList.querySelectorAll(".event").forEach((section) => {
-      const desc = section.querySelector(".desc");
-      if (desc.scrollHeight <= desc.clientHeight + 4) {
-        desc.classList.remove("folded");
-        section.querySelector(".more-item").remove();
-      }
-      const actions = section.querySelector(".actions");
+    // Offer "Details" only where there is more to read.
+    eventList.querySelectorAll(".event").forEach((row) => {
+      const summary = row.querySelector(".summary");
+      const cut = summary && summary.scrollHeight > summary.clientHeight + 2;
+      if (!cut && !row.querySelector(".desc")) row.querySelector(".more-item").remove();
+      const actions = row.querySelector(".actions");
       if (!actions.children.length) actions.remove();
     });
   });
