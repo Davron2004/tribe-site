@@ -18,12 +18,12 @@ No server, no database, no build step: plain HTML/CSS/JS on GitHub Pages.
 
 ## Photos
 
-Free photos from [Unsplash](https://unsplash.com/license) (no attribution required; credited in the footer and here). Each is saved as `<name>-1600.webp` in `images/photos/`. The About section names them in `index.html`. Events have no photos: each is a card with a date leaf.
+The group photo `members` is the Tribe's own. The others are free photos from [Unsplash](https://unsplash.com/license) (no attribution required; credited in the footer and here). Each is saved as `<name>-1600.webp` in `images/photos/`. The About section names them in `index.html`. Events have no photos: each is a card with a date leaf.
 
 | Name | Photo | By |
 |---|---|---|
 | `mixer` | [Five people talking at an evening event](https://unsplash.com/photos/five-person-standing-while-talking-each-other-ZDN-G1xBWHY) | Antenna |
-| `conversation` | [Two business people conversing](https://unsplash.com/photos/two-business-people-conversing-others-observing-w94BC3z_dVY) | Vitaly Gariev |
+| `members` | Members around the meeting table ("Who you'll meet") | THE Tribe |
 | `handshake` | [Two people shaking hands](https://unsplash.com/photos/two-people-shaking-hands-n95VMLxqM2I) | Cytonn Photography |
 
 ## How the data flows
